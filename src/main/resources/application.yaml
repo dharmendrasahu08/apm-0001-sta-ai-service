@@ -3,3 +3,6 @@ server:
 spring:
   application:
     name: ai-service
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY}
