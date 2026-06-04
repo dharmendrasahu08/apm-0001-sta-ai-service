@@ -33,6 +33,5 @@ public class OpenAIChatController {
 		String javaVersion = System.getProperty("java.version");
 		log.info("serviceInfo execution started {},{}",appInfo,javaVersion);
 		return appInfo +",java version:"+javaVersion;
-		
 	}
 }
