@@ -8,11 +8,15 @@ spring:
       api-key: ${OPENAI_API_KEY}
       base-url: https://openai.com
       model: gpt-4o-mini
+      chat:
+          timeout: 120s
     deepseek:
       api-key: ${DEEPSEEK_API_KEY}
       base-url: https://api.deepseek.com/v1
       chat:
         model: deepseek-chat
+        options:
+          timeout: 120s
     google:
       genai:
         api-key: ${GEMINI_API_KEY}  
@@ -28,3 +32,17 @@ spring:
         num-predict: 100
         top-k: 40
         top-p: 0.9
+    retry:
+      max-attempts: 5
+      on-http-codes:
+        - 429
+        - 503
+        - 504
+      exclude-on-http-codes:
+        - 401
+        - 403
+        - 400
+      backoff:
+        initial-interval: 500ms
+        multiplier: 2
+        max-interval: 30s

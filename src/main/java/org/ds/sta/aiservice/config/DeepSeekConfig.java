@@ -38,6 +38,10 @@ public class DeepSeekConfig {
         DeepSeekChatOptions options = DeepSeekChatOptions.builder()
                 .model(chatModel)
         		.temperature(0.7)
+        		.maxTokens(200)
+        		.topP(.95)
+        		.topK(1)
+        		.presencePenalty(.25)
                 .build();
 
         return DeepSeekChatModel.builder()
